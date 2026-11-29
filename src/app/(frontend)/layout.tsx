@@ -1,14 +1,16 @@
 import { Analytics } from '@vercel/analytics/next'
-import React from 'react'
+import type { Metadata } from 'next'
+import type React from 'react'
+import { SITE_URL } from '@/config/site'
+import { HOME_METADATA, pageMetadata } from '@/lib/metadata'
 import { inter, notoSerif } from '../fonts'
 import './styles.css'
 import Footer from './components/Footer'
 import Navigation from './components/Navigation'
 
-export const metadata = {
-	title: 'John Dennehy — Software Engineer',
-	description:
-		'John Dennehy — frontend and full-stack developer based in London. Portfolio, projects, and a bit about the journey from financial services to code.',
+export const metadata: Metadata = {
+	metadataBase: new URL(SITE_URL),
+	...pageMetadata(HOME_METADATA),
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

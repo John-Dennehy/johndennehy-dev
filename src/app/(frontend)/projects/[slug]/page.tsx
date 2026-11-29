@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getPayload } from 'payload'
 import { ArrowLeftIcon, ExternalLinkIcon, GitHubIcon } from '@/components/icons'
+import { pageMetadata } from '@/lib/metadata'
 import type { Project } from '@/payload-types'
 import FeedbackSection from '../../components/FeedbackSection'
 import TechIcon from '../../components/TechIcon'
@@ -24,10 +25,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 	})
 	const project = docs[0]
 	if (!project) return { title: 'Project Not Found — John Dennehy' }
-	return {
+	const thumbnail =
+		project.thumbnail && typeof project.thumbnail !== 'number' ? project.thumbnail : null
+	return pageMetadata({
 		title: `${project.title} — John Dennehy`,
 		description: project.summary,
-	}
+		path: `/projects/${project.slug}`,
+		image: thumbnail?.url ? { url: thumbnail.url, alt: thumbnail.alt } : null,
+	})
 }
 
 const STAGE_LABELS: Record<NonNullable<Project['stage']>, string> = {

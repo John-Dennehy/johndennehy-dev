@@ -1,5 +1,6 @@
 import config from '@payload-config'
 import { getPayload } from 'payload'
+import { pageMetadata } from '@/lib/metadata'
 import { getPublishedProjects, serialiseTechnology } from '@/lib/projects'
 import ProjectsGrid from '../components/ProjectsGrid'
 
@@ -8,11 +9,12 @@ import ProjectsGrid from '../components/ProjectsGrid'
 // would fail with "column does not exist" against the production database.
 export const dynamic = 'force-dynamic'
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: 'Projects — John Dennehy',
 	description:
 		'A showcase of my side projects and experiments — built with React, TypeScript, Next.js, and more.',
-}
+	path: '/projects',
+})
 
 export default async function ProjectsPage() {
 	const payload = await getPayload({ config })

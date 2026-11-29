@@ -11,10 +11,13 @@ import {
 import { buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { GITHUB_URL, LINKEDIN_URL } from '@/config/site'
+import { HOME_METADATA, pageMetadata } from '@/lib/metadata'
 import { getPublishedProjects } from '@/lib/projects'
 import { cn } from '@/lib/utils'
 import AboutSection from './components/AboutSection'
 import ProjectCard from './components/ProjectCard'
+
+export const metadata = pageMetadata({ ...HOME_METADATA, path: '/' })
 
 // Reads projects from the database at request time, like /projects
 export const dynamic = 'force-dynamic'
