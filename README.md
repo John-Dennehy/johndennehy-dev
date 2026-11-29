@@ -110,8 +110,6 @@ Production runs on Vercel. `vercel.json` sets the build command to `pnpm run ci`
 
 Preview deployments run migrations too, so they must use their own Neon branch. The Neon Vercel integration creates one per git branch and sets a branch-scoped `DATABASE_URL`; the project-wide `DATABASE_URL` is scoped to Production only, so a preview without its own branch fails to build instead of migrating production.
 
-For Docker, a `Dockerfile` is included with standalone output support.
-
 ## Licence
 
 MIT
