@@ -1,10 +1,12 @@
 import { GITHUB_URL, LINKEDIN_URL } from '@/config/site'
+import { pageMetadata } from '@/lib/metadata'
 import ContactForm from '../components/ContactForm'
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: 'Contact — John Dennehy',
 	description: 'Get in touch with John Dennehy for frontend and full-stack development inquiries.',
-}
+	path: '/contact',
+})
 
 export default function ContactPage() {
 	return (

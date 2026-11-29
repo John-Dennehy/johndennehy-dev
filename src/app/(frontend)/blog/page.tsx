@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { ArrowLeftIcon, NewspaperIcon } from '@/components/icons'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: 'Blog — John Dennehy',
 	description:
 		'Thoughts on frontend development, career changes, and building in public. Coming soon.',
-}
+	path: '/blog',
+})
 
 export default function BlogPage() {
 	return (

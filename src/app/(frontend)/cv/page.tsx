@@ -1,12 +1,14 @@
 import Link from 'next/link'
 import { ArrowLeftIcon, FileTextIcon, LinkedInIcon } from '@/components/icons'
 import { LINKEDIN_URL } from '@/config/site'
+import { pageMetadata } from '@/lib/metadata'
 
-export const metadata = {
+export const metadata = pageMetadata({
 	title: 'CV — John Dennehy',
 	description:
 		'John Dennehy\u2019s CV — frontend and full-stack developer based in London. Coming soon.',
-}
+	path: '/cv',
+})
 
 export default function CVPage() {
 	return (
