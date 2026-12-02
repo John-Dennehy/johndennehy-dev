@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { SHOW_BLOG } from '../../src/config/site'
 import {
 	approvedFeedback,
 	cleanupSmokeContent,
@@ -13,7 +14,7 @@ const pages = [
 	{ path: '/', title: 'John Dennehy — Software Engineer', heading: /Crafting/ },
 	{ path: '/projects', title: 'Projects — John Dennehy', heading: 'Projects' },
 	{ path: '/cv', title: 'CV — John Dennehy', heading: 'CV' },
-	{ path: '/blog', title: 'Blog — John Dennehy', heading: 'Blog' },
+	...(SHOW_BLOG ? [{ path: '/blog', title: 'Blog — John Dennehy', heading: 'Blog' }] : []),
 	{ path: '/contact', title: 'Contact — John Dennehy', heading: 'Get in Touch' },
 ]
 
@@ -29,6 +30,16 @@ test.describe('Frontend smoke', () => {
 			await expect(page.locator('h1').first()).toHaveText(heading)
 		})
 	}
+
+	test('the blog is hidden from the menu and returns 404 while SHOW_BLOG is off', async ({
+		page,
+	}) => {
+		test.skip(SHOW_BLOG, 'the blog is switched on')
+		await page.goto('/')
+		await expect(page.getByRole('link', { name: 'Blog', exact: true })).toHaveCount(0)
+		const response = await page.goto('/blog')
+		expect(response?.status()).toBe(404)
+	})
 
 	test('unknown routes return the 404 page', async ({ page }) => {
 		const response = await page.goto('/this-page-does-not-exist')

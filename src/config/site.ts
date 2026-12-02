@@ -13,6 +13,12 @@ export const SITE_URL = 'https://johndennehy.dev'
 /** True only for the production deployment, so previews and local runs stay out of search engines */
 export const IS_PRODUCTION = process.env.VERCEL_ENV === 'production'
 
+/**
+ * Show the blog. While it's false, /blog returns a 404 and it's left out of the
+ * menu and the sitemap. Set it to true once there's a first post (issue #40).
+ */
+export const SHOW_BLOG = false
+
 export const GITHUB_URL = 'https://github.com/john-dennehy'
 export const LINKEDIN_URL = 'https://linkedin.com/in/johnfdennehy'
 

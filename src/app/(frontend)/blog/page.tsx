@@ -1,5 +1,7 @@
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 import { ArrowLeftIcon, NewspaperIcon } from '@/components/icons'
+import { SHOW_BLOG } from '@/config/site'
 import { pageMetadata } from '@/lib/metadata'
 
 export const metadata = pageMetadata({
@@ -10,6 +12,8 @@ export const metadata = pageMetadata({
 })
 
 export default function BlogPage() {
+	if (!SHOW_BLOG) notFound()
+
 	return (
 		<section className="px-6 md:px-8 pt-20 pb-16 md:pt-24 md:pb-16">
 			<div className="mx-auto max-w-3xl text-center">

@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { SITE_URL } from '@/config/site'
+import { SHOW_BLOG, SITE_URL } from '@/config/site'
 import { getPublishedProjects } from '@/lib/projects'
 
 // Read projects at request time: the database isn't reachable from every build
 export const dynamic = 'force-dynamic'
 
-// /blog is left out while it's a placeholder (see issue #40)
-const STATIC_PATHS = ['/', '/projects', '/cv', '/contact']
+// /blog is listed only while SHOW_BLOG is on (see issue #40)
+const STATIC_PATHS = ['/', '/projects', '/cv', ...(SHOW_BLOG ? ['/blog'] : []), '/contact']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	const projects = await getPublishedProjects({ limit: 1000 })
