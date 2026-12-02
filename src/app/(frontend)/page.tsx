@@ -35,7 +35,7 @@ export default async function HomePage() {
 						<div className="space-y-6">
 							<div className="inline-flex items-center rounded-none border border-primary bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-foreground">
 								<span className="flex h-2 w-2 bg-primary mr-2"></span>
-								Available for new roles
+								Open to new roles · London
 							</div>
 
 							<h1 className="font-heading text-balance text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter text-foreground leading-[0.9]">
@@ -43,8 +43,8 @@ export default async function HomePage() {
 							</h1>
 
 							<p className="text-lg md:text-xl text-muted-foreground font-medium max-w-md leading-relaxed">
-								I build exceptional web experiences with precision and artistry. A Full-Stack
-								Developer specialising in high-performance applications.
+								I’m John, a frontend-first developer who’s comfortable across the full stack, from
+								the interface down to the database.
 							</p>
 						</div>
 
@@ -57,7 +57,7 @@ export default async function HomePage() {
 									'flex-1 font-bold uppercase tracking-widest',
 								)}
 							>
-								View Portfolio
+								See my work
 							</Link>
 							<Link
 								href="/contact"
@@ -66,7 +66,7 @@ export default async function HomePage() {
 									'flex-1 font-bold uppercase tracking-widest',
 								)}
 							>
-								Contact Me
+								Get in touch
 							</Link>
 						</div>
 					</div>
@@ -135,8 +135,8 @@ export default async function HomePage() {
 							My Skills
 						</h2>
 						<p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-							Returning to development with a unique blend of technical expertise and a decade of
-							problem-solving experience.
+							What I bring to a team: strong frontend skills, the range to work across the stack,
+							and a habit of listening before I build.
 						</p>
 					</div>
 
@@ -185,8 +185,8 @@ export default async function HomePage() {
 							</CardHeader>
 							<CardContent className="px-6">
 								<CardDescription className="text-base text-muted-foreground leading-relaxed">
-									A decade managing complaints in finance taught me to listen and solve problems
-									under pressure. I write code, but I understand people too.
+									I listen carefully, explain things plainly and stay calm when problems pile up. I
+									write code, but I understand people too.
 								</CardDescription>
 							</CardContent>
 						</Card>
