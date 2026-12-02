@@ -116,7 +116,7 @@ export default async function HomePage() {
 							</Link>
 						</div>
 
-						<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+						<div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]">
 							{projects.map((project) => (
 								<ProjectCard key={project.id} project={project} />
 							))}
