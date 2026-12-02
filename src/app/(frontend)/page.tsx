@@ -135,8 +135,8 @@ export default async function HomePage() {
 							My Skills
 						</h2>
 						<p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
-							Returning to development with a unique blend of technical expertise and a decade of
-							problem-solving experience.
+							What I bring to a team: strong frontend skills, the range to work across the stack,
+							and a habit of listening before I build.
 						</p>
 					</div>
 
@@ -185,8 +185,8 @@ export default async function HomePage() {
 							</CardHeader>
 							<CardContent className="px-6">
 								<CardDescription className="text-base text-muted-foreground leading-relaxed">
-									A decade managing complaints in finance taught me to listen and solve problems
-									under pressure. I write code, but I understand people too.
+									I listen carefully, explain things plainly and stay calm when problems pile up. I
+									write code, but I understand people too.
 								</CardDescription>
 							</CardContent>
 						</Card>

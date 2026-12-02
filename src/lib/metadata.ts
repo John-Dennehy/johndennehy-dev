@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 export const HOME_METADATA = {
 	title: 'John Dennehy — Software Engineer',
 	description:
-		'John Dennehy — frontend and full-stack developer based in London. Portfolio, projects, and a bit about the journey from financial services to code.',
+		'John Dennehy — frontend and full-stack developer based in London. Projects, CV and a way to get in touch.',
 }
 
 /**
