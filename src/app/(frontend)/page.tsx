@@ -33,7 +33,7 @@ export default async function HomePage() {
 					{/* Left Column: Typography */}
 					<div className="flex-1 min-w-0 space-y-8 animate-fade-in [animation-duration:1s]">
 						<div className="space-y-6">
-							<div className="inline-flex items-center rounded-none border border-primary bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
+							<div className="inline-flex items-center rounded-none border border-primary bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-foreground">
 								<span className="flex h-2 w-2 bg-primary mr-2"></span>
 								Available for new roles
 							</div>
@@ -49,12 +49,12 @@ export default async function HomePage() {
 						</div>
 
 						{/* CTA buttons */}
-						<div className="flex flex-wrap gap-4 pt-4">
+						<div className="flex max-w-md flex-wrap gap-4 pt-4">
 							<Link
 								href="/projects"
 								className={cn(
 									buttonVariants({ size: 'lg' }),
-									'px-10 font-bold uppercase tracking-widest',
+									'flex-1 font-bold uppercase tracking-widest',
 								)}
 							>
 								View Portfolio
@@ -63,7 +63,7 @@ export default async function HomePage() {
 								href="/contact"
 								className={cn(
 									buttonVariants({ variant: 'outline', size: 'lg' }),
-									'px-10 font-bold uppercase tracking-widest',
+									'flex-1 font-bold uppercase tracking-widest',
 								)}
 							>
 								Contact Me
@@ -110,7 +110,7 @@ export default async function HomePage() {
 							</h2>
 							<Link
 								href="/projects"
-								className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+								className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground transition-colors"
 							>
 								All projects →
 							</Link>
@@ -214,11 +214,11 @@ export default async function HomePage() {
 							className="group flex items-center justify-between gap-8 p-8 md:w-96 rounded-none border border-border bg-card hover:border-primary transition duration-300 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
 						>
 							<div className="flex items-center gap-4">
-								<GitHubIcon className="w-8 h-8 text-foreground group-hover:text-primary transition-colors" />
+								<GitHubIcon className="w-8 h-8 text-foreground" />
 								<p className="text-lg font-bold uppercase tracking-widest">GitHub</p>
 							</div>
 							<ArrowRightIcon
-								className="w-6 h-6 opacity-0 -translate-x-2 text-primary group-hover:opacity-100 group-hover:translate-x-0 transition duration-300"
+								className="w-6 h-6 opacity-0 -translate-x-2 text-foreground group-hover:opacity-100 group-hover:translate-x-0 transition duration-300"
 								aria-hidden="true"
 							/>
 						</a>
@@ -230,11 +230,11 @@ export default async function HomePage() {
 							className="group flex items-center justify-between gap-8 p-8 md:w-96 rounded-none border border-border bg-card hover:border-primary transition duration-300 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
 						>
 							<div className="flex items-center gap-4">
-								<LinkedInIcon className="w-8 h-8 text-foreground group-hover:text-primary transition-colors" />
+								<LinkedInIcon className="w-8 h-8 text-foreground" />
 								<p className="text-lg font-bold uppercase tracking-widest">LinkedIn</p>
 							</div>
 							<ArrowRightIcon
-								className="w-6 h-6 opacity-0 -translate-x-2 text-primary group-hover:opacity-100 group-hover:translate-x-0 transition duration-300"
+								className="w-6 h-6 opacity-0 -translate-x-2 text-foreground group-hover:opacity-100 group-hover:translate-x-0 transition duration-300"
 								aria-hidden="true"
 							/>
 						</a>

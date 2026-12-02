@@ -40,7 +40,7 @@ export default function Navigation() {
 					{/* Logo / Name */}
 					<Link
 						href="/"
-						className="text-xs font-bold uppercase tracking-widest text-foreground transition-colors hover:text-primary"
+						className="text-xs font-bold uppercase tracking-widest text-foreground underline-offset-4 hover:underline"
 					>
 						johndennehy.dev
 					</Link>
@@ -51,9 +51,10 @@ export default function Navigation() {
 							<Link
 								key={link.href}
 								href={link.href}
+								aria-current={isActive(link.href) ? 'page' : undefined}
 								className={`text-sm font-bold transition-colors uppercase tracking-widest ${
 									isActive(link.href)
-										? 'text-primary'
+										? 'text-foreground underline decoration-2 underline-offset-8'
 										: 'text-muted-foreground hover:text-foreground'
 								}`}
 							>
@@ -100,8 +101,11 @@ export default function Navigation() {
 							key={link.href}
 							href={link.href}
 							onClick={() => setMobileOpen(false)}
+							aria-current={isActive(link.href) ? 'page' : undefined}
 							className={`block text-sm font-bold uppercase tracking-widest transition-colors py-1 ${
-								isActive(link.href) ? 'text-primary' : 'text-muted-foreground hover:text-foreground'
+								isActive(link.href)
+									? 'text-foreground underline decoration-2 underline-offset-8'
+									: 'text-muted-foreground hover:text-foreground'
 							}`}
 						>
 							{link.label}

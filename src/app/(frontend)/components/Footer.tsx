@@ -33,7 +33,7 @@ export default function Footer() {
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label={link.label}
-								className="text-muted-foreground transition-colors duration-300 hover:text-primary"
+								className="text-muted-foreground transition-colors duration-300 hover:text-foreground"
 							>
 								<link.Icon className="w-5 h-5" />
 							</a>
