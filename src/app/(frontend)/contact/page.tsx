@@ -35,7 +35,7 @@ export default function ContactPage() {
 								href={LINKEDIN_URL}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="block text-foreground hover:text-primary transition-colors"
+								className="block text-foreground underline-offset-4 hover:underline"
 							>
 								LinkedIn
 							</a>
@@ -43,7 +43,7 @@ export default function ContactPage() {
 								href={GITHUB_URL}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="block text-foreground hover:text-primary transition-colors"
+								className="block text-foreground underline-offset-4 hover:underline"
 							>
 								GitHub
 							</a>

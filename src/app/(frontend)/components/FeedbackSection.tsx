@@ -128,7 +128,7 @@ export default function FeedbackSection({
 					<button
 						type="button"
 						onClick={() => setSubmitted(false)}
-						className="mt-4 text-sm font-bold uppercase tracking-widest text-primary hover:text-foreground transition-colors"
+						className="mt-4 text-sm font-bold uppercase tracking-widest text-foreground underline underline-offset-4 hover:decoration-2"
 					>
 						Submit another
 					</button>

@@ -51,7 +51,7 @@ export default function AboutSection() {
 										rel="noopener noreferrer"
 										className="group flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
 									>
-										<span className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+										<span className="text-lg font-bold text-foreground underline-offset-4 group-hover:underline">
 											{tool.name}
 											<span className="sr-only"> (opens in a new tab)</span>
 										</span>
