@@ -10,7 +10,7 @@ import {
 } from '../helpers/seedContent'
 
 const pages = [
-	{ path: '/', title: 'John Dennehy — Software Engineer', heading: 'I build for the web.' },
+	{ path: '/', title: 'John Dennehy — Software Engineer', heading: /Crafting/ },
 	{ path: '/projects', title: 'Projects — John Dennehy', heading: 'Projects' },
 	{ path: '/cv', title: 'CV — John Dennehy', heading: 'CV' },
 	{ path: '/blog', title: 'Blog — John Dennehy', heading: 'Blog' },

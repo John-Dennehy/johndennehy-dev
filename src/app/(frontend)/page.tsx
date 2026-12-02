@@ -39,7 +39,7 @@ export default async function HomePage() {
 							</div>
 
 							<h1 className="font-heading text-balance text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter text-foreground leading-[0.9]">
-								I build for the web.
+								Crafting <br /> Digital <br /> Excellence.
 							</h1>
 
 							<p className="text-lg md:text-xl text-muted-foreground font-medium max-w-md leading-relaxed">
