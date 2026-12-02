@@ -35,16 +35,16 @@ export default async function HomePage() {
 						<div className="space-y-6">
 							<div className="inline-flex items-center rounded-none border border-primary bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-primary">
 								<span className="flex h-2 w-2 bg-primary mr-2"></span>
-								Available for new roles
+								Open to new roles · London
 							</div>
 
 							<h1 className="font-heading text-balance text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tighter text-foreground leading-[0.9]">
-								Crafting <br /> Digital <br /> Excellence.
+								A decade in finance. Now I build for the web.
 							</h1>
 
 							<p className="text-lg md:text-xl text-muted-foreground font-medium max-w-md leading-relaxed">
-								I build exceptional web experiences with precision and artistry. A Full-Stack
-								Developer specialising in high-performance applications.
+								I’m John, a frontend-first developer who’s comfortable across the full stack, back
+								in development after ten years handling complaints in financial services.
 							</p>
 						</div>
 
@@ -57,7 +57,7 @@ export default async function HomePage() {
 									'px-10 font-bold uppercase tracking-widest',
 								)}
 							>
-								View Portfolio
+								See my work
 							</Link>
 							<Link
 								href="/contact"
@@ -66,7 +66,7 @@ export default async function HomePage() {
 									'px-10 font-bold uppercase tracking-widest',
 								)}
 							>
-								Contact Me
+								Get in touch
 							</Link>
 						</div>
 					</div>
