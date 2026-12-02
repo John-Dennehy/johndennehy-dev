@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SHOW_BLOG } from '@/config/site'
 
 const navLinks = [
@@ -17,6 +17,8 @@ export default function Navigation() {
 	const [scrolled, setScrolled] = useState(false)
 	const [mobileOpen, setMobileOpen] = useState(false)
 	const pathname = usePathname()
+	const toggleRef = useRef<HTMLButtonElement>(null)
+	const menuRef = useRef<HTMLDivElement>(null)
 
 	const isActive = (href: string) => {
 		if (href === '/') return pathname === '/'
@@ -30,26 +32,57 @@ export default function Navigation() {
 		return () => window.removeEventListener('scroll', handleScroll)
 	}, [])
 
-	// While the phone menu is open, hold the page still and let Escape close it
+	// While the phone menu is open: hold the page still, move focus into the menu and
+	// keep Tab inside it, let Escape close it, then hand focus back to the menu button
 	useEffect(() => {
 		if (!mobileOpen) return
 		const root = document.documentElement
 		const previousOverflow = root.style.overflow
 		root.style.overflow = 'hidden'
+
+		const focusable = () => [
+			toggleRef.current,
+			...Array.from(menuRef.current?.querySelectorAll<HTMLElement>('a[href]') ?? []),
+		]
+		focusable()[1]?.focus()
+
 		const handleKey = (event: KeyboardEvent) => {
-			if (event.key === 'Escape') setMobileOpen(false)
+			if (event.key === 'Escape') {
+				setMobileOpen(false)
+				return
+			}
+			if (event.key !== 'Tab') return
+			const items = focusable().filter((el): el is HTMLElement => el !== null)
+			const first = items[0]
+			const last = items[items.length - 1]
+			const active = document.activeElement
+			if (!items.includes(active as HTMLElement)) {
+				event.preventDefault()
+				first?.focus()
+			} else if (event.shiftKey && active === first) {
+				event.preventDefault()
+				last?.focus()
+			} else if (!event.shiftKey && active === last) {
+				event.preventDefault()
+				first?.focus()
+			}
 		}
 		window.addEventListener('keydown', handleKey)
 		return () => {
 			root.style.overflow = previousOverflow
 			window.removeEventListener('keydown', handleKey)
+			toggleRef.current?.focus()
 		}
 	}, [mobileOpen])
 
 	return (
 		<nav
 			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-				scrolled || mobileOpen ? 'bg-background/95 border-b border-border' : 'bg-transparent'
+				mobileOpen
+					? 'bg-background border-b border-border'
+					: scrolled
+						? 'bg-background/95 border-b border-border'
+						: 'bg-transparent'
 			}`}
 		>
 			<div className="mx-auto max-w-7xl px-6 md:px-12">
@@ -82,6 +115,7 @@ export default function Navigation() {
 
 					{/* Mobile hamburger */}
 					<button
+						ref={toggleRef}
 						type="button"
 						onClick={() => setMobileOpen(!mobileOpen)}
 						className="md:hidden flex flex-col gap-1.5 p-2 text-foreground"
@@ -111,6 +145,8 @@ export default function Navigation() {
 			{/* Mobile menu */}
 			<div
 				id="mobile-menu"
+				ref={menuRef}
+				inert={!mobileOpen}
 				className={`md:hidden overflow-hidden transition-all duration-300 ${
 					mobileOpen ? 'max-h-64 opacity-100 border-b border-border' : 'max-h-0 opacity-0'
 				}`}

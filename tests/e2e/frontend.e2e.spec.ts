@@ -50,8 +50,14 @@ test.describe('Frontend smoke', () => {
 		await page.getByRole('button', { name: 'Close menu' }).click({ position: { x: 20, y: 600 } })
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false')
 		await toggle.click()
+		const menuLinks = page.locator('#mobile-menu a')
+		await expect(menuLinks.first()).toBeFocused()
+		await menuLinks.last().focus()
+		await page.keyboard.press('Tab')
+		await expect(toggle).toBeFocused()
 		await page.keyboard.press('Escape')
 		await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+		await expect(toggle).toBeFocused()
 	})
 
 	test('unknown routes return the 404 page', async ({ page }) => {
