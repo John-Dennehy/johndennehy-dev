@@ -83,7 +83,7 @@ export default function ContactForm() {
 				<button
 					type="button"
 					onClick={() => setSentName(null)}
-					className="mt-8 text-sm font-bold uppercase tracking-widest text-primary hover:text-foreground transition-colors"
+					className="mt-8 text-sm font-bold uppercase tracking-widest text-foreground underline underline-offset-4 hover:decoration-2"
 				>
 					Send another message
 				</button>

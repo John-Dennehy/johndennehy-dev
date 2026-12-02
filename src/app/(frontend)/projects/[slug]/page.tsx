@@ -199,7 +199,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 				)}
 
 				{project.description && (
-					<div className="prose max-w-none mb-16 text-foreground prose-headings:font-heading prose-headings:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-foreground prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm">
+					<div className="prose max-w-none mb-16 text-foreground prose-headings:font-heading prose-headings:text-foreground prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 hover:prose-a:decoration-2 prose-strong:text-foreground prose-code:text-foreground prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm">
 						<RichText data={project.description} />
 					</div>
 				)}
@@ -209,7 +209,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
 						<h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
 							How I Built It
 						</h2>
-						<div className="prose max-w-none text-foreground prose-headings:font-heading prose-headings:text-foreground prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-strong:text-foreground prose-code:text-foreground prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm">
+						<div className="prose max-w-none text-foreground prose-headings:font-heading prose-headings:text-foreground prose-a:text-foreground prose-a:underline prose-a:underline-offset-4 hover:prose-a:decoration-2 prose-strong:text-foreground prose-code:text-foreground prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm">
 							<RichText data={project.buildNotes} />
 						</div>
 					</div>

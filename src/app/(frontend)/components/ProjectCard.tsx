@@ -46,7 +46,7 @@ export default function ProjectCard({
 
 			{/* Card body */}
 			<div className="p-5">
-				<h3 className="font-heading text-xl font-semibold tracking-tight text-foreground mb-2 group-hover:text-primary transition-colors">
+				<h3 className="font-heading text-xl font-semibold tracking-tight text-foreground mb-2 underline-offset-4 group-hover:underline">
 					{project.title}
 				</h3>
 				<p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">
@@ -81,7 +81,7 @@ export default function ProjectCard({
 							Live
 						</span>
 					)}
-					<span className="ml-auto text-xs text-muted-foreground group-hover:text-primary transition-colors">
+					<span className="ml-auto text-xs text-muted-foreground group-hover:text-foreground transition-colors">
 						View →
 					</span>
 				</div>

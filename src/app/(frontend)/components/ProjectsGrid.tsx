@@ -181,7 +181,7 @@ export default function ProjectsGrid({
 							href={GITHUB_URL}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="text-primary font-semibold hover:underline transition-colors"
+							className="font-semibold text-foreground underline underline-offset-4 hover:decoration-2"
 						>
 							GitHub
 						</a>{' '}
