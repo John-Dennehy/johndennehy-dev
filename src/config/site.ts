@@ -25,7 +25,7 @@ export type Tool = {
 /** Tools listed under "Tools I've built" on the homepage, in display order. */
 export const tools: Tool[] = [
 	{
-		name: 'Foot In',
+		name: 'Foot In Work',
 		url: 'https://footin.work',
 		description: 'CVs and applications that get you noticed',
 	},
