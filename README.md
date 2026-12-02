@@ -56,15 +56,15 @@ Production runs pending migrations during the deploy via `pnpm run ci` (see [Dep
 
 ## Collections
 
-| Collection | Purpose |
-|---|---|
-| **Users** | Admin authentication (email + password) |
-| **Media** | Image uploads with responsive sizes |
-| **Projects** | Portfolio project entries |
-| **Technologies** | Tech stack items (linked to projects) |
-| **Project Feedback** | Community feedback on projects (moderated) |
-| **Work Experience** | CV work history |
-| **Education** | CV education history |
+| Collection           | Purpose                                       |
+| -------------------- | --------------------------------------------- |
+| **Users**            | Admin authentication (email + password)       |
+| **Media**            | Image uploads with responsive sizes           |
+| **Projects**         | Portfolio project entries                     |
+| **Technologies**     | Tech stack items (linked to projects)         |
+| **Project Feedback** | Community feedback on projects (moderated)    |
+| **Work Experience**  | CV work history                               |
+| **Education**        | CV education history                          |
 | **Contact Messages** | Contact form submissions (emailed via Resend) |
 
 ## Design
@@ -77,20 +77,20 @@ See [`.env.example`](.env.example) for all required variables.
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `pnpm dev` | Start development server |
-| `pnpm build` | Production build |
-| `pnpm run ci` | Deploy build: migration preflight, `payload migrate`, then `next build` |
-| `pnpm migrate` | Apply pending migrations to the database in `DATABASE_URL` |
-| `pnpm migrate:create <name>` | Generate a migration from collection changes |
-| `pnpm migrate:check` | Fail if the database carries a dev-push marker (would hang `payload migrate`) |
-| `pnpm start` | Start production server |
-| `pnpm generate:types` | Regenerate Payload TypeScript types |
-| `pnpm lint` | Run Biome lint + format checks |
-| `pnpm format` | Apply Biome formatting |
-| `pnpm import:projects [file]` | Import projects as drafts from a JSON file (default `projects-import.json`). Shape: `ImportProject` in `src/scripts/import-projects.ts`. Existing slugs are skipped |
-| `pnpm test` | Run integration + Playwright smoke tests. They seed and delete `e2e`-namespaced data, so the helpers refuse any non-local database: run them against a local Postgres (e.g. `docker run -p 5432:5432 -e POSTGRES_PASSWORD=payload postgres:16-alpine`). `E2E_PORT` changes the test server port |
+| Command                       | Description                                                                                                                                                                                                                                                                                     |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                    | Start development server                                                                                                                                                                                                                                                                        |
+| `pnpm build`                  | Production build                                                                                                                                                                                                                                                                                |
+| `pnpm run ci`                 | Deploy build: migration preflight, `payload migrate`, then `next build`                                                                                                                                                                                                                         |
+| `pnpm migrate`                | Apply pending migrations to the database in `DATABASE_URL`                                                                                                                                                                                                                                      |
+| `pnpm migrate:create <name>`  | Generate a migration from collection changes                                                                                                                                                                                                                                                    |
+| `pnpm migrate:check`          | Fail if the database carries a dev-push marker (would hang `payload migrate`)                                                                                                                                                                                                                   |
+| `pnpm start`                  | Start production server                                                                                                                                                                                                                                                                         |
+| `pnpm generate:types`         | Regenerate Payload TypeScript types                                                                                                                                                                                                                                                             |
+| `pnpm lint`                   | Run Biome lint + format checks                                                                                                                                                                                                                                                                  |
+| `pnpm format`                 | Apply Biome formatting                                                                                                                                                                                                                                                                          |
+| `pnpm import:projects [file]` | Import projects as drafts from a JSON file (default `projects-import.json`). Shape: `ImportProject` in `src/scripts/import-projects.ts`. Existing slugs are skipped                                                                                                                             |
+| `pnpm test`                   | Run integration + Playwright smoke tests. They seed and delete `e2e`-namespaced data, so the helpers refuse any non-local database: run them against a local Postgres (e.g. `docker run -p 5432:5432 -e POSTGRES_PASSWORD=payload postgres:16-alpine`). `E2E_PORT` changes the test server port |
 
 ## Workflow
 
