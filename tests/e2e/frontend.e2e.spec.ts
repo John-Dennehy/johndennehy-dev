@@ -41,6 +41,19 @@ test.describe('Frontend smoke', () => {
 		expect(response?.status()).toBe(404)
 	})
 
+	test('the phone menu opens over a backdrop that closes it', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 })
+		await page.goto('/')
+		const toggle = page.getByRole('button', { name: 'Toggle menu' })
+		await toggle.click()
+		await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+		await page.getByRole('button', { name: 'Close menu' }).click({ position: { x: 20, y: 600 } })
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+		await toggle.click()
+		await page.keyboard.press('Escape')
+		await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+	})
+
 	test('unknown routes return the 404 page', async ({ page }) => {
 		const response = await page.goto('/this-page-does-not-exist')
 		expect(response?.status()).toBe(404)

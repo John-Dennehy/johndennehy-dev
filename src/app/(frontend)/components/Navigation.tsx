@@ -30,10 +30,26 @@ export default function Navigation() {
 		return () => window.removeEventListener('scroll', handleScroll)
 	}, [])
 
+	// While the phone menu is open, hold the page still and let Escape close it
+	useEffect(() => {
+		if (!mobileOpen) return
+		const root = document.documentElement
+		const previousOverflow = root.style.overflow
+		root.style.overflow = 'hidden'
+		const handleKey = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') setMobileOpen(false)
+		}
+		window.addEventListener('keydown', handleKey)
+		return () => {
+			root.style.overflow = previousOverflow
+			window.removeEventListener('keydown', handleKey)
+		}
+	}, [mobileOpen])
+
 	return (
 		<nav
 			className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-				scrolled ? 'bg-background/95 border-b border-border' : 'bg-transparent'
+				scrolled || mobileOpen ? 'bg-background/95 border-b border-border' : 'bg-transparent'
 			}`}
 		>
 			<div className="mx-auto max-w-7xl px-6 md:px-12">
@@ -70,6 +86,8 @@ export default function Navigation() {
 						onClick={() => setMobileOpen(!mobileOpen)}
 						className="md:hidden flex flex-col gap-1.5 p-2 text-foreground"
 						aria-label="Toggle menu"
+						aria-expanded={mobileOpen}
+						aria-controls="mobile-menu"
 					>
 						<span
 							className={`block h-0.5 w-5 bg-current transition-all duration-300 ${
@@ -92,6 +110,7 @@ export default function Navigation() {
 
 			{/* Mobile menu */}
 			<div
+				id="mobile-menu"
 				className={`md:hidden overflow-hidden transition-all duration-300 ${
 					mobileOpen ? 'max-h-64 opacity-100 border-b border-border' : 'max-h-0 opacity-0'
 				}`}
@@ -114,6 +133,17 @@ export default function Navigation() {
 					))}
 				</div>
 			</div>
+
+			{/* Tinted backdrop under the open phone menu; tapping it closes the menu */}
+			{mobileOpen && (
+				<button
+					type="button"
+					tabIndex={-1}
+					aria-label="Close menu"
+					onClick={() => setMobileOpen(false)}
+					className="md:hidden fixed inset-x-0 top-16 bottom-0 -z-10 bg-foreground/30 backdrop-blur-sm animate-fade-in"
+				/>
+			)}
 		</nav>
 	)
 }
