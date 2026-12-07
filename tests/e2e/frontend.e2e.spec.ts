@@ -7,6 +7,8 @@ import {
 	draftProject,
 	pendingFeedback,
 	seedSmokeContent,
+	smokeEducation,
+	smokeJob,
 	smokeProject,
 } from '../helpers/seedContent'
 
@@ -92,6 +94,20 @@ test.describe('Frontend smoke', () => {
 			.first()
 			.click()
 		await expect(page).toHaveURL(`/projects/${smokeProject.slug}`)
+	})
+
+	test('CV lists work experience and education from the CMS', async ({ page }) => {
+		await page.goto('/cv')
+		const experience = page.getByRole('region', { name: 'Experience' })
+		await expect(experience.getByRole('heading', { name: smokeJob.role })).toBeVisible()
+		await expect(experience.getByText(smokeJob.company, { exact: true })).toBeVisible()
+		await expect(experience.getByText('Mar 2021 – Present')).toBeVisible()
+		await expect(experience.getByText(smokeJob.highlight)).toBeVisible()
+
+		const education = page.getByRole('region', { name: 'Education' })
+		await expect(
+			education.getByRole('heading', { name: smokeEducation.qualification }),
+		).toBeVisible()
 	})
 
 	test('contact form renders with the honeypot hidden', async ({ page }) => {
