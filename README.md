@@ -14,6 +14,8 @@ Personal portfolio and project showcase built with [Next.js 16](https://nextjs.o
 
 ## Getting Started
 
+Node 22 is pinned in `mise.toml` to match CI and Vercel; run `mise install` once.
+
 ```bash
 # Install dependencies
 pnpm install
